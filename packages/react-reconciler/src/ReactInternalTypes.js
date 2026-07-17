@@ -47,6 +47,7 @@ export type HookType =
   | 'useState'
   | 'useReducer'
   | 'useContext'
+  | 'useContextSelector'
   | 'useRef'
   | 'useEffect'
   | 'useEffectEvent'
@@ -65,17 +66,24 @@ export type HookType =
   | 'useFormState'
   | 'useActionState';
 
-export type ContextDependency<T> = {
-  context: ReactContext<T>,
-  next: ContextDependency<mixed> | null,
-  memoizedValue: T,
+export type ReactPriorityLevel = 99 | 98 | 97 | 96 | 95 | 90;
+
+export type ContextDependency<C, S> = {
+  context: ReactContext<C>,
+  selector: (C => S) | null,
+  next: ContextDependency<mixed, mixed> | null,
+  memoizedValue: C,
   ...
 };
 
 export type Dependencies = {
   lanes: Lanes,
+<<<<<<< HEAD
   firstContext: ContextDependency<mixed> | null,
   _debugThenableState?: null | ThenableState, // DEV-only
+=======
+  firstContext: ContextDependency<mixed, mixed> | null,
+>>>>>>> ae128b32c4 ([Experiment] Context Selectors)
   ...
 };
 
@@ -404,7 +412,12 @@ export type Dispatcher = {
     init?: (I) => S,
   ): [S, Dispatch<A>],
   useContext<T>(context: ReactContext<T>): T,
+<<<<<<< HEAD
   useRef<T>(initialValue: T): {current: T},
+=======
+  useContextSelector<C, S>(context: ReactContext<C>, selector: (C) => S): C,
+  useRef<T>(initialValue: T): {|current: T|},
+>>>>>>> ae128b32c4 ([Experiment] Context Selectors)
   useEffect(
     create: () => (() => void) | void,
     deps: Array<mixed> | void | null,

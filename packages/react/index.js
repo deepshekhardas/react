@@ -55,7 +55,12 @@ export {
   addTransitionType,
   unstable_getCacheForType,
   unstable_useCacheRefresh,
+<<<<<<< HEAD
   useId,
+=======
+  unstable_useContextSelector,
+  unstable_useOpaqueIdentifier,
+>>>>>>> ae128b32c4 ([Experiment] Context Selectors)
   useCallback,
   useContext,
   useDebugValue,

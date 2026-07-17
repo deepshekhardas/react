@@ -22,12 +22,32 @@ export function waitForSuspense<T>(fn: () => T): Promise<T> {
       }
       return entry;
     },
+<<<<<<< HEAD
     cacheSignal(): null {
       return null;
     },
     getOwner(): null {
       return null;
     },
+=======
+    readContext: unsupported,
+    useContext: unsupported,
+    useContextSelector: unsupported,
+    useMemo: unsupported,
+    useReducer: unsupported,
+    useRef: unsupported,
+    useState: unsupported,
+    useLayoutEffect: unsupported,
+    useCallback: unsupported,
+    useImperativeHandle: unsupported,
+    useEffect: unsupported,
+    useDebugValue: unsupported,
+    useDeferredValue: unsupported,
+    useTransition: unsupported,
+    useOpaqueIdentifier: unsupported,
+    useMutableSource: unsupported,
+    useCacheRefresh: unsupported,
+>>>>>>> ae128b32c4 ([Experiment] Context Selectors)
   };
   // Not using async/await because we don't compile it.
   return new Promise((resolve, reject) => {

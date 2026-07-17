@@ -336,6 +336,17 @@ function useContext<T>(context: ReactContext<T>): T {
   return readContextImpl(context);
 }
 
+function useContextSelector<C, S>(
+  context: ReactContext<C>,
+  selector: C => S,
+): C {
+  if (__DEV__) {
+    currentHookNameInDev = 'useContextSelector';
+  }
+  resolveCurrentlyRenderingComponent();
+  return readContextImpl(context);
+}
+
 function basicStateReducer<S>(state: S, action: BasicStateAction<S>): S {
   // $FlowFixMe[incompatible-use]: Flow doesn't like mixed types
   return typeof action === 'function' ? action(state) : action;
@@ -792,12 +803,43 @@ function useCacheRefresh(): <T>(?() => T, ?T) => void {
   return unsupportedRefresh;
 }
 
+<<<<<<< HEAD
 function useMemoCache(size: number): Array<mixed> {
   const data = new Array<any>(size);
   for (let i = 0; i < size; i++) {
     data[i] = REACT_MEMO_CACHE_SENTINEL;
   }
   return data;
+=======
+function noop(): void {}
+
+export const Dispatcher: DispatcherType = {
+  readContext,
+  useContext,
+  useContextSelector,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  useLayoutEffect,
+  useCallback,
+  // useImperativeHandle is not run in the server environment
+  useImperativeHandle: noop,
+  // Effects are not run in the server environment.
+  useEffect: noop,
+  // Debugging effect
+  useDebugValue: noop,
+  useDeferredValue,
+  useTransition,
+  useOpaqueIdentifier,
+  // Subscriptions are not setup in a server environment.
+  useMutableSource,
+};
+
+if (enableCache) {
+  Dispatcher.getCacheForType = getCacheForType;
+  Dispatcher.useCacheRefresh = useCacheRefresh;
+>>>>>>> ae128b32c4 ([Experiment] Context Selectors)
 }
 
 function clientHookNotSupported() {

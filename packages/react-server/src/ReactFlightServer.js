@@ -6528,6 +6528,7 @@ export function abort(request: Request, reason: mixed): void {
     ) {
       request.abortTime = performance.now();
     }
+<<<<<<< HEAD
     request.cacheController.abort(reason);
     const abortableTasks = request.abortableTasks;
     if (abortableTasks.size > 0) {
@@ -6673,3 +6674,22 @@ export function closeDebugChannel(request: Request): void {
   });
   enqueueFlush(request);
 }
+=======
+    return entry;
+  },
+  readContext: (unsupportedHook: any),
+  useContext: (unsupportedHook: any),
+  useContextSelector: (unsupportedHook: any),
+  useReducer: (unsupportedHook: any),
+  useRef: (unsupportedHook: any),
+  useState: (unsupportedHook: any),
+  useLayoutEffect: (unsupportedHook: any),
+  useImperativeHandle: (unsupportedHook: any),
+  useEffect: (unsupportedHook: any),
+  useOpaqueIdentifier: (unsupportedHook: any),
+  useMutableSource: (unsupportedHook: any),
+  useCacheRefresh(): <T>(?() => T, ?T) => void {
+    return unsupportedRefresh;
+  },
+};
+>>>>>>> ae128b32c4 ([Experiment] Context Selectors)
